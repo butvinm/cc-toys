@@ -70,7 +70,7 @@ Runs on UserPromptSubmit with a POSIX shell.
 
 ### skill-creator (skill)
 
-Turns a recurring workflow into a compact skill with a description of at most two sentences. Checks the trigger against a near miss and dry-runs the output template twice.
+Turns a recurring workflow into a compact skill with a description of at most two sentences. Each skill it writes includes a concrete template for every result it asks Claude to present.
 
 Invoke with `/workflow:skill-creator` or prompts like "Turn our release checklist into a skill" or "Tighten this SKILL.md".
 
