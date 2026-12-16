@@ -13,7 +13,7 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "Small helpers for the Claude Code workflow itself, such as skill-activation reminders"
+      "description": "Small helpers for the Claude Code workflow itself, such as skill creation, activation reminders and feedback interpretation"
     }
   ]
 }

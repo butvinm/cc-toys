@@ -54,13 +54,25 @@ _Real output of a run against [cc-grammar-coach](https://github.com/butvinm/cc-g
 
 ## workflow (plugin)
 
-Small helpers for the Claude Code workflow itself, such as skill-activation reminders.
+Small helpers for the Claude Code workflow itself, such as skill creation, activation reminders and feedback interpretation.
 
 ### skill-reminder (hook)
 
 Makes skill activation reliable: Claude often knows a relevant skill exists and still answers without invoking it, so this hook reminds it before every prompt to actually activate what applies.
 
 Runs on UserPromptSubmit.
+
+### vibe-check (hook)
+
+Asks Claude to look for the goal behind each message. When several comments point to the same problem, it prompts Claude to reconsider the approach and check for the same issue elsewhere in scope.
+
+Runs on UserPromptSubmit with a POSIX shell.
+
+### skill-creator (skill)
+
+Turns a recurring workflow into a compact skill with a description of at most two sentences. Checks the trigger against a near miss and dry-runs the output template twice.
+
+Invoke with `/workflow:skill-creator` or prompts like "Turn our release checklist into a skill" or "Tighten this SKILL.md".
 
 ## License
 
