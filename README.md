@@ -62,11 +62,11 @@ Makes skill activation reliable: Claude often knows a relevant skill exists and 
 
 Runs on UserPromptSubmit.
 
-### vibe-check (hook)
+### vibe-check (skill)
 
-Asks Claude to look for the goal behind each message. When several comments point to the same problem, it prompts Claude to reconsider the approach and check for the same issue elsewhere in scope.
+Looks for the goal behind a request and checks whether several comments point to a shared problem. Before acting, Claude shares the evidence for each insight and explains what it plans to change, preserve and verify.
 
-Runs on UserPromptSubmit with a POSIX shell.
+Invoke with `/workflow:vibe-check` or prompts like "What ties these comments together, and how would you address them?"
 
 ### skill-creator (skill)
 
