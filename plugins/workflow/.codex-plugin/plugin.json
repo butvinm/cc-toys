@@ -1,0 +1,12 @@
+{
+  "name": "workflow",
+  "description": "Workflow helpers for Claude Code and Codex, such as skill creation and feedback interpretation",
+  "version": "5.1.0",
+  "author": {
+    "name": "Mikhail Butvin"
+  },
+  "homepage": "https://github.com/butvinm/cc-toys",
+  "repository": "https://github.com/butvinm/cc-toys",
+  "license": "MIT",
+  "skills": "./skills/"
+}
