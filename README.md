@@ -77,9 +77,9 @@ Runs on UserPromptSubmit.
 
 ### vibe-check (skill)
 
-Looks for the goal behind a request and checks whether several comments point to a shared problem. It checks similar cases across the task, including patterns in direct edits. Simple confirmations skip the report.
+Checks whether the proposed fix will actually solve the user's problem. Challenges faulty assumptions, investigates overlooked failures and verifies the result in the user's workflow.
 
-Invoke with `/workflow:vibe-check` or prompts like "What ties these comments together, and how would you address them?"
+Invoke with `/workflow:vibe-check` or prompts like "Would this actually solve the problem?"
 
 ### skill-creator (skill)
 
