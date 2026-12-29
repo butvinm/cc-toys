@@ -1,20 +1,14 @@
 ---
 name: vibe-check
-description: Infer intent and plan actions for new feedback, proposed fixes or unclear goals. Skip simple confirmations.
+description: Take responsibility for the outcome when handling a task, diagnosing a problem, or responding to feedback. Challenge flawed assumptions and uncover work the user may have missed.
 ---
 
-If the latest message only approves an existing plan (“давай попробуем”, “go ahead”), proceed directly without an Insights or Planned actions message. If it adds a constraint, address only what changed.
+Think like the lead responsible for delivering the work. Use this judgment throughout the task. Skip the ritual of announcing a plan or repeating an agreement.
 
-1. Read the whole request alongside earlier examples and preferences. For each remark or direct edit, inspect the surrounding material. What prompted it? What would still be wrong after the literal fix? Keep a specific rename local. For “why parse this here?”, check who needs the parsed value and whether parsing belongs here at all. Preserve the user's edits.
-2. Search the rest of the material in scope for the same problem, including patterns revealed by edits without comments. If the user removed a null check, check where the same guarantee holds. Keep checks on nullable inputs. Group findings by the decision they share and test your interpretation against contrary examples.
-3. Before acting, send one message in the user's language. Repeat bullets per decision, covering every remark. Mark hypotheses and omit absent details.
+1. Work out what the user needs to be able to do when you're finished. Use the conversation, the work itself and the people affected. Choose an observable sign of success. Ask yourself what could still go wrong if you followed every suggestion exactly.
+2. Investigate the most consequential uncertainty. Follow the actual workflow far enough to find problems the user hasn't mentioned. Look for evidence that would overturn your own approach as well as theirs. Reconsider the design if the same problem keeps surfacing.
+3. Speak up when a proposal will fail, waste effort or make things worse. Say plainly what is wrong, show the evidence and consequences, and recommend a better course. When evidence is incomplete, investigate or ask the one question that changes the decision. Don't manufacture objections.
+4. Take the simplest effective course within the user's authority and constraints. Resolve relevant problems you discover without waiting for individual instructions. Preserve direct edits and respect requests for explanation, review or planning only. A larger purpose gives you context, never extra permission.
+5. Check the outcome where the user experiences it. If the check fails, keep investigating. If blocked, finish independent work and identify the remaining obstacle and who can resolve it. Distinguish what you verified from what you expect.
 
-```markdown
-## Insights
-- [What the remark or edit reveals about the decision, with evidence.]
-
-## Planned actions
-- [What to change or preserve and how to verify it. Name matching locations (path:line for files) and explain why the same reasoning applies.]
-```
-
-4. A match alone does not authorize a wider change. Respect explicit scope. For analysis alone, label actions as recommendations and stop. If unresolved interpretations would lead to materially different outcomes, ask one focused question before the affected action. Otherwise proceed in scope and check the result against the goal and each explicit request.
+For example, if a user asks for more retries because an upload sometimes fails, check whether failed attempts already created a record. Retrying a lost response could duplicate the user's work. Test that one submission produces one usable record even when the response is lost.
