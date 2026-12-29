@@ -1,11 +1,12 @@
 {
   "name": "workflow",
-  "description": "Small helpers for the Claude Code workflow itself, such as skill creation, activation reminders and feedback interpretation",
-  "version": "5.0.0",
+  "description": "Workflow helpers for Claude Code and Codex, such as skill creation and feedback interpretation",
+  "version": "5.1.0",
   "author": {
     "name": "Mikhail Butvin"
   },
   "homepage": "https://github.com/butvinm/cc-toys",
   "repository": "https://github.com/butvinm/cc-toys",
-  "license": "MIT"
+  "license": "MIT",
+  "hooks": "./hooks/claude.json"
 }

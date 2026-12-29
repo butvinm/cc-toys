@@ -1,8 +1,21 @@
 # cc-toys
 
-Collection of the Claude Code tools I use every day.
+Tools for Claude Code and Codex.
 
 ## Install
+
+### Codex
+
+Install the workflow skills with the Codex CLI.
+
+```sh
+codex plugin marketplace add butvinm/cc-toys
+codex plugin add workflow@cc-toys
+```
+
+Codex exposes `workflow:vibe-check` and `workflow:skill-creator`. The skill-reminder hook runs only in Claude Code.
+
+### Claude Code
 
 Add the marketplace once:
 
@@ -17,7 +30,7 @@ Then install the plugins you want:
 /plugin install workflow@cc-toys
 ```
 
-### Updating
+### Updating in Claude Code
 
 - `/plugin` -> Marketplaces -> **Update marketplace** pulls the latest catalog from this repo immediately - the reliable path.
 - `/plugin` -> Installed -> **Update now** uses a local cache that can lag behind; use it as a fallback after updating the marketplace.
@@ -54,7 +67,7 @@ _Real output of a run against [cc-grammar-coach](https://github.com/butvinm/cc-g
 
 ## workflow (plugin)
 
-Small helpers for the Claude Code workflow itself, such as skill creation, activation reminders and feedback interpretation.
+Workflow helpers for Claude Code and Codex, such as skill creation and feedback interpretation.
 
 ### skill-reminder (hook)
 
@@ -64,13 +77,13 @@ Runs on UserPromptSubmit.
 
 ### vibe-check (skill)
 
-Looks for the goal behind a request and checks whether several comments point to a shared problem. Before acting, Claude shares the evidence for each insight and explains what it plans to change, preserve and verify.
+Looks for the goal behind a request and checks whether several comments point to a shared problem. It checks similar cases across the task, including patterns in direct edits. Simple confirmations skip the report.
 
 Invoke with `/workflow:vibe-check` or prompts like "What ties these comments together, and how would you address them?"
 
 ### skill-creator (skill)
 
-Turns a recurring workflow into a compact skill with a description of at most two sentences. Each skill it writes includes a concrete template for every result it asks Claude to present.
+Turns a recurring workflow into a compact skill with a description of at most two sentences. Each skill it writes includes a concrete template for every result it asks the agent to present.
 
 Invoke with `/workflow:skill-creator` or prompts like "Turn our release checklist into a skill" or "Tighten this SKILL.md".
 
